@@ -1,0 +1,46 @@
+# Host-based routing on 192.168.56.110 through Traefik (K3s default ingress):
+#   Host: app1.com -> app1
+#   Host: app2.com -> app2 (3 replicas)
+#   anything else  -> app3
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: apps-ingress
+spec:
+  ingressClassName: traefik
+  defaultBackend:
+    service:
+      name: app3
+      port:
+        number: 80
+  rules:
+    - host: app1.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app1
+                port:
+                  number: 80
+    - host: app2.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app2
+                port:
+                  number: 80
+    # Catch-all rule (no host) so Traefik routes every other Host to app3.
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app3
+                port:
+                  number: 80

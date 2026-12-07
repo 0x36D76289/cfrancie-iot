@@ -1,0 +1,5 @@
+.vagrant/
+*.log
+# Secrets generated at provisioning time (K3s join token, kubeconfig)
+p1/confs/node-token
+p1/confs/kubeconfig

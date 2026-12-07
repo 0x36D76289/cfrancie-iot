@@ -1,0 +1,43 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+# Part 1 - K3s and Vagrant
+# Two Debian VMs: <login>S runs K3s in server (controller) mode,
+# <login>SW runs K3s in agent mode and joins the server.
+
+LOGIN     = "cfrancie"
+BOX       = "bento/debian-12"
+SERVER_IP = "192.168.56.110"
+WORKER_IP = "192.168.56.111"
+CPUS      = 1
+MEMORY    = 1024
+
+MACHINES = [
+  { name: "#{LOGIN}S",  ip: SERVER_IP, script: "scripts/server.sh", args: [SERVER_IP] },
+  { name: "#{LOGIN}SW", ip: WORKER_IP, script: "scripts/worker.sh", args: [WORKER_IP, SERVER_IP] },
+].freeze
+
+Vagrant.configure("2") do |config|
+  config.vm.box = BOX
+  config.vm.box_check_update = false
+
+  # The project folder is shared as /vagrant: the server drops its join token
+  # in /vagrant/confs and the worker picks it up from there.
+  config.vm.synced_folder ".", "/vagrant"
+
+  MACHINES.each do |machine|
+    config.vm.define machine[:name] do |node|
+      node.vm.hostname = machine[:name]
+      node.vm.network "private_network", ip: machine[:ip]
+
+      node.vm.provider "virtualbox" do |vb|
+        vb.name   = machine[:name]
+        vb.cpus   = CPUS
+        vb.memory = MEMORY
+        vb.linked_clone = true
+      end
+
+      node.vm.provision "shell", path: machine[:script], args: machine[:args]
+    end
+  end
+end

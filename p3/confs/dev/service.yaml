@@ -1,0 +1,14 @@
+# LoadBalancer on 8888: K3s's service load balancer binds port 8888 on the
+# nodes, and the k3d loadbalancer forwards host port 8888 to them, so
+# `curl http://localhost:8888/` works on the machine running k3d.
+apiVersion: v1
+kind: Service
+metadata:
+  name: wil-playground
+spec:
+  type: LoadBalancer
+  selector:
+    app: wil-playground
+  ports:
+    - port: 8888
+      targetPort: 8888

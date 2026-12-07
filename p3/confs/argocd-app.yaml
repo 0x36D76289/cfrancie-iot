@@ -1,0 +1,20 @@
+# Argo CD watches the dev/ folder of the public GitHub repository and keeps
+# the "dev" namespace in sync with it. __REPO_URL__ is filled in by setup.sh.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: wil-playground
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: __REPO_URL__
+    targetRevision: HEAD
+    path: dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

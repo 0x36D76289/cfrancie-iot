@@ -1,0 +1,31 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+# Part 2 - K3s and three simple applications
+# One Debian VM running K3s in server mode; three web apps behind the
+# Traefik Ingress, routed by the HTTP Host header.
+
+LOGIN     = "cfrancie"
+BOX       = "bento/debian-12"
+SERVER_IP = "192.168.56.110"
+CPUS      = 1
+MEMORY    = 2048 # K3s + Traefik + 5 pods: 1024 MB works but is tight
+
+Vagrant.configure("2") do |config|
+  config.vm.box = BOX
+  config.vm.box_check_update = false
+  config.vm.synced_folder ".", "/vagrant"
+
+  config.vm.define "#{LOGIN}S" do |server|
+    server.vm.hostname = "#{LOGIN}S"
+    server.vm.network "private_network", ip: SERVER_IP
+
+    server.vm.provider "virtualbox" do |vb|
+      vb.name   = "#{LOGIN}S"
+      vb.cpus   = CPUS
+      vb.memory = MEMORY
+    end
+
+    server.vm.provision "shell", path: "scripts/server.sh", args: [SERVER_IP]
+  end
+end
