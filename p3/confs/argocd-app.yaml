@@ -1,6 +1,5 @@
 # Argo CD watches p3/confs/dev in the public GitHub repository and keeps
-# the "dev" namespace in sync with it. setup.sh can swap the repoURL for
-# another repository (REPO_URL=... ./setup.sh).
+# the "dev" namespace in sync with it.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

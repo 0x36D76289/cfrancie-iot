@@ -20,8 +20,9 @@ Every script lives in `scripts/` and every configuration file in `confs/`.
 | `cfrancieS`  | K3s server          | 192.168.56.110   |
 | `cfrancieSW` | K3s agent (worker)  | 192.168.56.111   |
 
-Each VM gets 1 CPU and 1024 MB of RAM. The server writes its join token to `p1/confs/node-token`
-(shared through `/vagrant`, gitignored), and the worker reads it to join the cluster.
+Each VM gets 1 CPU and 1024 MB of RAM. The server writes its join token and a kubeconfig to
+`p1/confs/node-token` and `p1/confs/kubeconfig` (shared through `/vagrant`, gitignored). The worker
+reads the token to join the cluster and installs the kubeconfig so that `kubectl` works on it too.
 
 ```sh
 cd p1
@@ -74,9 +75,9 @@ the login). The Argo CD Application (`p3/confs/argocd-app.yaml`) deploys the man
 
 ```sh
 cd p3
-sudo ./scripts/install.sh       # Docker, kubectl, k3d, argocd CLI
+sudo ./scripts/install.sh       # Docker, kubectl, k3d, git
 newgrp docker                   # or log out and back in
-./scripts/setup.sh              # REPO_URL=... overrides the repository (it must hold p3/confs/dev)
+./scripts/setup.sh
 ```
 
 `setup.sh` creates the `cfrancie-iot` K3d cluster and the `argocd` and `dev` namespaces, installs
