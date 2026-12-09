@@ -1,5 +1,6 @@
-# Argo CD watches the dev/ folder of the public GitHub repository and keeps
-# the "dev" namespace in sync with it. __REPO_URL__ is filled in by setup.sh.
+# Argo CD watches p3/confs/dev in the public GitHub repository and keeps
+# the "dev" namespace in sync with it. setup.sh can swap the repoURL for
+# another repository (REPO_URL=... ./setup.sh).
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -8,9 +9,9 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: __REPO_URL__
+    repoURL: https://github.com/0x36D76289/cfrancie-iot.git
     targetRevision: HEAD
-    path: dev
+    path: p3/confs/dev
   destination:
     server: https://kubernetes.default.svc
     namespace: dev

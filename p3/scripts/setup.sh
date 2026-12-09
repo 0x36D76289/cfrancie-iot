@@ -6,7 +6,8 @@
 set -euo pipefail
 
 CLUSTER="cfrancie-iot"
-REPO_URL="${REPO_URL:-https://github.com/0x36D76289/cfrancie-iot.git}"
+DEFAULT_REPO_URL="https://github.com/0x36D76289/cfrancie-iot.git" # as in confs/argocd-app.yaml
+REPO_URL="${REPO_URL:-$DEFAULT_REPO_URL}"
 CONFS="$(cd "$(dirname "$0")/../confs" && pwd)"
 ARGOCD_MANIFEST="https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml"
 
@@ -38,8 +39,8 @@ kubectl -n argocd rollout status deployment/argocd-repo-server --timeout=600s
 kubectl -n argocd rollout status statefulset/argocd-application-controller --timeout=600s
 
 # --- Application ------------------------------------------------------------
-log "registering the app: $REPO_URL (path dev/) -> namespace dev"
-sed "s|__REPO_URL__|$REPO_URL|" "$CONFS/argocd-app.yaml" | kubectl apply -f -
+log "registering the app: $REPO_URL (path p3/confs/dev) -> namespace dev"
+sed "s|$DEFAULT_REPO_URL|$REPO_URL|" "$CONFS/argocd-app.yaml" | kubectl apply -f -
 
 log "waiting for Argo CD to sync the dev namespace"
 for _ in $(seq 1 100); do

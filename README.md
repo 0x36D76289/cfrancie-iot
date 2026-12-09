@@ -63,18 +63,12 @@ To test in a browser, add `192.168.56.110 app1.com app2.com` to your hosts file
 
 These scripts run directly on your Linux VM, without Vagrant.
 
-### 1. GitHub repository (one-time setup)
+### 1. GitHub repository
 
-Create a **public** repository whose name contains the login, for example `cfrancie-iot`, and push the
-`dev/` folder to it:
-
-```sh
-mkdir cfrancie-iot && cd cfrancie-iot
-cp -r <this-repo>/p3/confs/dev .
-git init -b main && git add dev && git commit -m "v1"
-git remote add origin https://github.com/0x36D76289/cfrancie-iot.git
-git push -u origin main
-```
+This repository is itself the public GitHub repository that Argo CD watches:
+[github.com/0x36D76289/cfrancie-iot](https://github.com/0x36D76289/cfrancie-iot) (its name contains
+the login). The Argo CD Application (`p3/confs/argocd-app.yaml`) deploys the manifests in
+`p3/confs/dev` to the `dev` namespace.
 
 ### 2. Install the tools and create the cluster
 
@@ -82,7 +76,7 @@ git push -u origin main
 cd p3
 sudo ./scripts/install.sh       # Docker, kubectl, k3d, argocd CLI
 newgrp docker                   # or log out and back in
-./scripts/setup.sh              # REPO_URL defaults to https://github.com/0x36D76289/cfrancie-iot.git
+./scripts/setup.sh              # REPO_URL=... overrides the repository (it must hold p3/confs/dev)
 ```
 
 `setup.sh` creates the `cfrancie-iot` K3d cluster and the `argocd` and `dev` namespaces, installs
@@ -98,10 +92,10 @@ curl http://localhost:8888/          # {"status":"ok", "message": "v1"}
 kubectl port-forward svc/argocd-server -n argocd 8080:443   # UI on https://localhost:8080 (admin / printed password)
 ```
 
-To switch versions, run these in the GitHub repository clone:
+To switch versions, run these at the root of this repository:
 
 ```sh
-sed -i 's/wil42\/playground:v1/wil42\/playground:v2/g' dev/deployment.yaml
+sed -i 's/wil42\/playground:v1/wil42\/playground:v2/g' p3/confs/dev/deployment.yaml
 git commit -am "v2" && git push
 ```
 
