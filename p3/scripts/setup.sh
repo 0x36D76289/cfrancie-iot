@@ -42,9 +42,16 @@ log "registering the app: $REPO_URL (path dev/) -> namespace dev"
 sed "s|__REPO_URL__|$REPO_URL|" "$CONFS/argocd-app.yaml" | kubectl apply -f -
 
 log "waiting for Argo CD to sync the dev namespace"
-until kubectl -n dev get deployment wil-playground >/dev/null 2>&1; do
+for _ in $(seq 1 100); do
+  kubectl -n dev get deployment wil-playground >/dev/null 2>&1 && break
   sleep 3
 done
+if ! kubectl -n dev get deployment wil-playground >/dev/null 2>&1; then
+  log "Argo CD did not deploy the app after 5 minutes. Application status:" >&2
+  kubectl -n argocd get application wil-playground \
+    -o jsonpath='{range .status.conditions[*]}{.type}: {.message}{"\n"}{end}' >&2
+  exit 1
+fi
 kubectl -n dev rollout status deployment/wil-playground --timeout=300s
 
 PASSWORD="$(kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d)"
