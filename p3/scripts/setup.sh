@@ -6,7 +6,7 @@
 set -euo pipefail
 
 CLUSTER="cfrancie-iot"
-REPO_URL="${REPO_URL:-https://github.com/cfrancie/cfrancie-iot.git}"
+REPO_URL="${REPO_URL:-https://github.com/0x36D76289/cfrancie-iot.git}"
 CONFS="$(cd "$(dirname "$0")/../confs" && pwd)"
 ARGOCD_MANIFEST="https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml"
 

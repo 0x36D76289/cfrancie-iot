@@ -72,7 +72,7 @@ Create a **public** repository whose name contains the login, for example `cfran
 mkdir cfrancie-iot && cd cfrancie-iot
 cp -r <this-repo>/p3/confs/dev .
 git init -b main && git add dev && git commit -m "v1"
-git remote add origin https://github.com/<github-user>/cfrancie-iot.git
+git remote add origin https://github.com/0x36D76289/cfrancie-iot.git
 git push -u origin main
 ```
 
@@ -82,7 +82,7 @@ git push -u origin main
 cd p3
 sudo ./scripts/install.sh       # Docker, kubectl, k3d, argocd CLI
 newgrp docker                   # or log out and back in
-REPO_URL=https://github.com/<github-user>/cfrancie-iot.git ./scripts/setup.sh
+./scripts/setup.sh              # REPO_URL defaults to https://github.com/0x36D76289/cfrancie-iot.git
 ```
 
 `setup.sh` creates the `cfrancie-iot` K3d cluster and the `argocd` and `dev` namespaces, installs
