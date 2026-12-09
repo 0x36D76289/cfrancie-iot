@@ -1,7 +1,7 @@
 # Inception-of-Things (IoT)
 
 42 project: a minimal introduction to Kubernetes with K3s, Vagrant, K3d and Argo CD.
-Login: **cfrancie**. VMs are Debian 12 (`bento/debian-12`) on VirtualBox.
+Login: **cfrancie**. VMs are Debian 13 "trixie", the current stable release (`bento/debian-13`), on VirtualBox.
 
 ```
 p1/  K3s and Vagrant: cfrancieS (server) + cfrancieSW (agent)

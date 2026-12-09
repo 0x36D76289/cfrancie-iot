@@ -6,7 +6,7 @@
 # Traefik Ingress, routed by the HTTP Host header.
 
 LOGIN     = "cfrancie"
-BOX       = "bento/debian-12"
+BOX       = "bento/debian-13" # Debian 13 "trixie", current stable
 SERVER_IP = "192.168.56.110"
 CPUS      = 1
 MEMORY    = 2048 # K3s + Traefik + 5 pods: 1024 MB works but is tight
